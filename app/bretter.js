@@ -11,8 +11,8 @@ const vorlage = q => q.sym ? `<defs>${q.sym.map(i => `<symbol id="b${i}" viewBox
 const zeichen = (q, d, x, y, s) => `<use href="#b${q.sym[d - 1]}" x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}"/>`
 export const figur = (i, s) => `<svg viewBox="0 0 10 10" width="${s}" height="${s}" aria-hidden="true">${pix(i)}</svg>`
 // o: e Eintraege, n Notizen (Bits), sel Feld, haus Felder fuer den Tipp, rot falsche Felder
-export function sudoku(q, size, { e = [], n = [], sel = -1, haus = [], rot = [] } = {}) {
-  const w = q.v.map((x, i) => x || e[i] || 0), z = sel < 0 ? 0 : w[sel]; let t = vorlage(q) + `<rect x="1" y="1" width="448" height="448"  fill="var(--tb)"/>`
+export function sudoku(q, size, { e = [], n = [], sel = -1, haus = [], rot = [], einzeln } = {}) {
+  const w = q.v.map((x, i) => x || e[i] || 0), z = sel < 0 || einzeln ? 0 : w[sel]; let t = vorlage(q) + `<rect x="1" y="1" width="448" height="448"  fill="var(--tb)"/>`
   for (let i = 0; i < 81; i++) {
     const x = i % 9, y = i / 9 | 0, nah = sel >= 0 && !haus.length && (x === sel % 9 || y === (sel / 9 | 0) || ((x / 3 | 0) === (sel % 9 / 3 | 0) && (y / 3 | 0) === (sel / 27 | 0))), f = i === sel ? 'var(--a)' : haus.includes(i) || (z && w[i] === z) ? 'var(--slot)' : nah || (q.sym && q.v[i]) ? 'var(--sf)' : 0
     if (f) t += `<rect x="${x * 50 + 1}" y="${y * 50 + 1}" width="48" height="48" fill="${f}"/>`
@@ -23,8 +23,8 @@ export function sudoku(q, size, { e = [], n = [], sel = -1, haus = [], rot = [] 
   for (let k = 1; k < 9; k++) t += L(`M${k * 50} 2V448M2 ${k * 50}H448`, k % 3 ? 'var(--ln)' : 'var(--rim)', k % 3 ? 1 : 2.4)
   return svg(450, 450, size, t + `<rect x="1.2" y="1.2" width="447.6" height="447.6"  fill="none" stroke="var(--rim)" stroke-width="2.6"/>`, 'Sudoku')
 }
-export function tectonic(q, size, { e = [], n = [], sel = -1, haus = [], rot = [] } = {}) {
-  const { w, h, g, H } = q, c = 60, deck = ['var(--tb)', 'var(--sf)', 'var(--dk)', 'var(--slot)'], fb = []; let t = '', z = sel < 0 ? 0 : q.v[sel] || e[sel]
+export function tectonic(q, size, { e = [], n = [], sel = -1, haus = [], rot = [], einzeln } = {}) {
+  const { w, h, g, H } = q, c = 60, deck = ['var(--tb)', 'var(--sf)', 'var(--dk)', 'var(--slot)'], fb = []; let t = '', z = sel < 0 || einzeln ? 0 : q.v[sel] || e[sel]
   H.forEach((m, k) => { const nb = new Set(); m.forEach(i => { const x = i % w, y = i / w | 0; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (x + a >= 0 && x + a < w && y + b >= 0 && y + b < h) nb.add(fb[g[(y + b) * w + x + a]]) }); fb[k] = Math.max(0, [0, 1, 2, 3].findIndex(d => !nb.has(d))) })
   for (let i = 0; i < w * h; i++) {
     const x = i % w * c, y = (i / w | 0) * c, v = q.v[i] || e[i]; t += `<rect x="${x}" y="${y}" width="${c + .5}" height="${c + .5}" fill="${deck[fb[g[i]]]}"/>`
