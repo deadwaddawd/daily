@@ -1,0 +1,50 @@
+// Kreuzwort, Wortsuche, Wortraten, Kronen, Sonne und Mond: erzeugen
+import { rng } from './gen.js'; import { WORTE, ALLE, FUENF } from './worte.js'
+const misch = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a }
+export const ABC = ' ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ'
+export function kreuz(seed, art, th) {
+  const r = rng(seed + 'kreuz'), max = { leicht: 6, mittel: 8, schwer: 10 }[art], B = 9, H = 9, liste = (th ? WORTE[th] : ALLE).map(x => x[0]).filter(w => w.length < 9); let best = null
+  for (let v = 0; v < 50; v++) {
+    const g = new Map(), W = [], ws = misch(liste, r), at = (x, y) => g.get(y * 40 + x); let x0 = 0, x1 = 0, y0 = 0, y1 = 0
+    const passt = (w, x, y, d) => { const dx = d ? 0 : 1, dy = d ? 1 : 0, ex = x + dx * (w.length - 1), ey = y + dy * (w.length - 1); if (x < 0 || y < 0 || Math.max(x1, ex) - Math.min(x0, x) >= B || Math.max(y1, ey) - Math.min(y0, y) >= H || at(x - dx, y - dy) || at(ex + dx, ey + dy)) return -1; let k = 0; for (let i = 0; i < w.length; i++) { const X = x + dx * i, Y = y + dy * i, c = at(X, Y); if (c) { if (c !== w[i]) return -1; k++ } else if (at(X + dy, Y + dx) || at(X - dy, Y - dx)) return -1 } return k === w.length ? -1 : k }
+    const setz = (w, x, y, d) => { for (let i = 0; i < w.length; i++) g.set((y + (d ? i : 0)) * 40 + x + (d ? 0 : i), w[i]); W.push([x, y, d, w]); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, d ? x : x + w.length - 1); y1 = Math.max(y1, d ? y + w.length - 1 : y) }
+    const e = ws.findIndex(w => w.length > 4 && w.length < 9), erst = ws.splice(e, 1)[0]; x0 = x1 = 12; y0 = y1 = 12; setz(erst, 12, 12, 0)
+    for (let q = 0; q < 2 && W.length < max; q++) for (const w of ws) { if (W.length >= max) break; if (W.some(z => z[3] === w)) continue; let b = null; for (const [c, z] of g) for (let i = 0; i < w.length; i++) if (w[i] === z) for (const d of [0, 1]) { const x = c % 40 - (d ? 0 : i), y = (c / 40 | 0) - (d ? i : 0), k = passt(w, x, y, d); if (k > 0 && (!b || k + r() * .5 > b.k)) b = { k, x, y, d } } if (b) setz(w, b.x, b.y, b.d) }
+    const kr = W.reduce((a, w) => a + w[3].length, 0) - g.size, wert = W.length * 10 + kr * 4 - Math.abs((x1 - x0) - (y1 - y0)); if (!best || wert > best.wert) best = { wert, w: x1 - x0 + 1, h: y1 - y0 + 1, W: W.map(([x, y, d, w]) => [(y - y0) * (x1 - x0 + 1) + x - x0, d, w]) }
+  }
+  best.W.sort((a, b) => a[0] - b[0] || a[1] - b[1]); return { w: best.w, h: best.h, W: best.W, ...(th ? { th } : {}) }
+}
+export function suche(seed, art, th) {
+  const r = rng(seed + 'suche'), w = { leicht: 7, mittel: 8, schwer: 9 }[art], anz = { leicht: 5, mittel: 6, schwer: 8 }[art], R = { leicht: [1, w], mittel: [1, w, w + 1, 1 - w], schwer: [1, w, w + 1, 1 - w, -1, -w, -w - 1, w - 1] }[art], tab = th ? WORTE[th] : WORTE[Object.keys(WORTE)[r() * 4 | 0]]
+  for (;;) { const b = Array(w * w).fill(''), W = []; for (const [wort] of misch(tab, r).filter(x => x[0].length > 3 && x[0].length <= w - (art === 'leicht' ? 1 : 0))) { if (W.length === anz) break; if (W.some(z => z[0].includes(wort) || wort.includes(z[0]))) continue
+      const m = []; for (let i = 0; i < w * w; i++) for (const d of R) { const dy = Math.round(d / w), dx = d - dy * w, x = i % w + dx * (wort.length - 1), y = (i / w | 0) + dy * (wort.length - 1); if (x < 0 || y < 0 || x >= w || y >= w) continue; let ok = true, k = 0; for (let j = 0; ok && j < wort.length; j++) { const c = b[i + d * j]; if (c) { ok = c === wort[j]; k++ } } if (ok && k < wort.length) m.push([i, d, k + r()]) }
+      if (!m.length) continue; m.sort((p, q) => q[2] - p[2]); const [i, d] = m[r() * Math.min(m.length, 12) | 0]; for (let j = 0; j < wort.length; j++) b[i + d * j] = wort[j]; W.push([wort, i, d]) }
+    if (W.length < anz) continue; const F = 'EEENNNIIRRSSTTAAADDHHUULLCGMOBWFKZ'; for (let i = 0; i < b.length; i++) b[i] ||= F[r() * F.length | 0]
+    if (W.every(([x]) => zaehl(b.join(''), w, x) === 1)) return { w, h: w, b: b.join(''), W } }
+}
+export function zaehl(b, w, wort) { let n = 0; for (let i = 0; i < b.length; i++) if (b[i] === wort[0]) for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) if (dx || dy) { let j = 0; for (; j < wort.length; j++) { const x = i % w + dx * j, y = (i / w | 0) + dy * j; if (x < 0 || y < 0 || x >= w || y >= b.length / w || b[y * w + x] !== wort[j]) break } if (j === wort.length) n++ } return n }
+export function wort(seed, art, th) { const r = rng(seed + 'wort'), l = th ? WORTE[th].map(x => x[0]).filter(w => w.length === 5) : [...new Set([...ALLE.map(x => x[0]).filter(w => w.length === 5), ...FUENF])]; return { s: l[r() * l.length | 0], a: art } }
+// Kronen: je Zeile, Spalte und Land eine, keine beruehrt eine andere. Liefert bis zu max Loesungen
+export function kronenLoesen(g, w, max = 2) { const aus = [], c = []; const geh = (y, sp, la) => { if (aus.length >= max) return; if (y === w) { aus.push(c.slice()); return } for (let x = 0; x < w; x++) { const a = g[y * w + x]; if (sp >> x & 1 || la >> a & 1 || (y && Math.abs(c[y - 1] - x) < 2)) continue; c[y] = x; geh(y + 1, sp | 1 << x, la | 1 << a) } }; geh(0, 0, 0); return aus }
+export function kronen(seed, art, th) {
+  const w = { leicht: 6, mittel: 7, schwer: 8 }[art], n = w * w, nb = i => [i % w ? i - 1 : -1, i % w < w - 1 ? i + 1 : -1, i - w, i + w].filter(j => j >= 0 && j < n)
+  for (let v = 0; ; v++) { const r = rng(`${seed}kronen${v}`), alle = []; const c = []; const geh = y => { if (y === w) return true; for (const x of misch([...Array(w).keys()], r)) if (!c.slice(0, y).includes(x) && !(y && Math.abs(c[y - 1] - x) < 2)) { c[y] = x; if (geh(y + 1)) return true } c.length = y; return false }; geh(0)
+    const g = Array(n).fill(-1); c.forEach((x, y) => { g[y * w + x] = y }); for (let frei = n - w; frei;) { const i = r() * n | 0; if (g[i] >= 0) continue; const m = nb(i).filter(j => g[j] >= 0); if (!m.length) continue; g[i] = g[m[r() * m.length | 0]]; frei-- }
+    const fest = i => c[i / w | 0] === i % w, ganz = a => { const m = g.map((x, i) => x === a ? i : -1).filter(i => i >= 0), da = new Set([m[0]]), q = [m[0]]; while (q.length) for (const j of nb(q.pop())) if (g[j] === a && !da.has(j)) { da.add(j); q.push(j) } return da.size === m.length }
+    for (let k = 0; k < 160; k++) { const L = kronenLoesen(g, w, 3), an = L.filter(l => l.some((x, y) => x !== c[y])); if (!an.length) return { w, g: g.map(x => x.toString(36)).join(''), l: c.join(''), ...(th ? { th } : {}) }
+      const l = an[r() * an.length | 0], z = misch(l.map((x, y) => y * w + x).filter(i => !fest(i)), r); let ok = false; for (const i of z) { const alt = g[i]; for (const a of misch([...new Set(nb(i).map(j => g[j]))].filter(a => a !== alt), r)) { g[i] = a; if (ganz(alt) && ganz(a)) { ok = true; break } g[i] = alt } if (ok) break } if (!ok) break } }
+}
+// Sonne (1) und Mond (2): gleich viele je Reihe, nie drei gleiche nebeneinander. Naechster sicherer Schritt mit Grund
+export function mondSchritt(v, w, tief) {
+  const reihen = []; for (let k = 0; k < w; k++) { reihen.push([...Array(w)].map((_, j) => k * w + j)); reihen.push([...Array(w)].map((_, j) => j * w + k)) }
+  for (const R of reihen) for (let j = 0; j < w - 2; j++) { const [a, b, c] = [R[j], R[j + 1], R[j + 2]]; for (const [p, q, z] of [[a, b, c], [b, c, a], [a, c, b]]) if (v[p] && v[p] === v[q] && !v[z]) return { i: z, d: 3 - v[p], g: 'drei', R: [p, q] } }
+  for (const R of reihen) for (const d of [1, 2]) if (R.filter(i => v[i] === d).length === w / 2) { const i = R.find(i => !v[i]); if (i !== undefined) return { i, d: 3 - d, g: 'voll', R } }
+  if (tief) for (const R of reihen) { const f = R.filter(i => !v[i]); if (!f.length) continue; const m = f.map(() => 0), z = R.map(i => v[i]), geh = j => { while (j < w && z[j]) j++; if (j >= w) { if (z.filter(x => x === 1).length !== w / 2) return; for (let k = 0; k < w - 2; k++) if (z[k] === z[k + 1] && z[k] === z[k + 2]) return; f.forEach((i, k) => { m[k] |= z[R.indexOf(i)] }); return } for (const d of [1, 2]) { z[j] = d; geh(j + 1) } z[j] = 0 }; geh(0); const k = m.findIndex(x => x === 1 || x === 2); if (k >= 0) return { i: f[k], d: m[k], g: 'reihe', R } }
+  return null
+}
+export function mond(seed, art, th) {
+  const r = rng(seed + 'mond'), w = art === 'schwer' ? 8 : 6, tief = art !== 'leicht', l = Array(w * w).fill(0), ok = (i, d) => { const x = i % w, y = i / w | 0; if (x > 1 && l[i - 1] === d && l[i - 2] === d) return false; if (y > 1 && l[i - w] === d && l[i - 2 * w] === d) return false; let a = 0, b = 0; for (let k = 0; k < x; k++) if (l[y * w + k] === d) a++; for (let k = 0; k < y; k++) if (l[k * w + x] === d) b++; return a < w / 2 && b < w / 2 }
+  const geh = i => { if (i === w * w) return true; for (const d of r() < .5 ? [1, 2] : [2, 1]) if (ok(i, d)) { l[i] = d; if (geh(i + 1)) return true; l[i] = 0 } return false }; geh(0)
+  const v = l.slice(), geht = () => { const t = v.slice(); for (let s; (s = mondSchritt(t, w, tief));) t[s.i] = s.d; return t.every(x => x) }; let rest = w * w, mind = { leicht: 12, mittel: 0, schwer: 0 }[art]; for (const i of misch([...l.keys()], r)) { if (rest <= mind) break; v[i] = 0; if (geht()) rest--; else v[i] = l[i] }
+  return { w, v: v.join(''), l: l.join(''), ...(th ? { th } : {}) }
+}
