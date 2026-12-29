@@ -14,12 +14,18 @@ const bildVon = d => { const n = tagNr(d); return [ORDNUNG[mod(n, 41)], mod(Math
 export const GROSS = { leicht: 5, mittel: 6, schwer: 8 }
 const ohne = (n, letzt) => { let i; do i = Math.random() * n | 0; while (n > 1 && i === letzt); return i }
 // Kleinste Beschreibung eines Raetsels, so wird es gespeichert. seed: Datum, oder null fuers freie Spiel
+// Im Magazin kommt kein Wort zweimal vor
+function heftWorte(typ, seed, art, m) {
+  const t = m.th, id = k => `m${t}.${k}`, S = m.h.s, a = S.findIndex(x => x[0] === 'kreuz'); if (m.i === a) return N.kreuz(seed, art, t); const o = N.kreuz(id(a), S[a][1], t).W.map(x => x[2])
+  const b = S.findIndex(x => x[0] === 'suche'); if (m.i === b) return N.suche(seed, art, t, o); o.push(...N.suche(id(b), S[b][1], t, o).W.map(x => x[0]))
+  const c = S.findIndex(x => x[0] === 'wort'); if (m.i === c) return N.wort(seed, art, t, undefined, o); o.push(N.wort(id(c), S[c][1], t, undefined, o).s); return N.kreuz(seed, art, t, undefined, o)
+}
 export function neu(typ, art, seed, gross, letzt) {
-  const m = seed && seiteVon(seed); if (m) { const p = typ === 'nono' ? { i: m.s[2], m: 0, f: 1 } : typ === 'kreise' ? { a: art, i: 20 + m.i, m: 0 } : typ === 'kreuz' && m.i ? N.kreuz(seed, art, m.th, undefined, N.kreuz(`m${m.th}.0`, m.h.s[0][1], m.th).W.map(x => x[2])) : N[typ] ? N[typ](seed, art, m.th) : neu(typ, art, 'heft' + seed); return { ...p, th: m.th } }
+  const m = seed && seiteVon(seed); if (m) { const p = typ === 'nono' ? { i: m.s[2], m: 0, f: 1 } : typ === 'kreise' ? { a: art, i: 20 + m.i, m: 0 } : ['kreuz', 'suche', 'wort'].includes(typ) ? heftWorte(typ, seed, art, m) : N[typ] ? N[typ](seed, art, m.th) : neu(typ, art, 'heft' + seed); return { ...p, th: m.th } }
   if (N[typ]) return N[typ](seed ?? 'f' + Math.random(), art, undefined, seed && /^\d{4}-/.test(seed) ? tagNr(seed) : undefined)
   if (typ === 'sudoku') { const s = sudoku(seed ?? 'f' + Math.random(), art); return { v: s.v.join(''), l: s.l.join('') } }
   if (typ === 'tectonic') { const g = gross || GROSS[art], t = tectonic(seed ?? 'f' + Math.random(), g, g, art); return { w: g, v: t.v.join(''), l: t.l.join(''), g: t.g.map(x => x.toString(36)).join('') } }
-  if (typ === 'nono') { if (seed) { const [i, m] = bildVon(seed); return { i, m, f: 1 } } const w = BILDER.map((b, i) => i).filter(i => A3[BILDER[i][1]] === art && i !== letzt); return { i: w[Math.random() * w.length | 0], m: Math.random() * 2 | 0, f: 1 } }
+  if (typ === 'nono') { if (seed) { const [i, m] = bildVon(seed); return { i, m, f: 1 } } const w = BILDER.map((b, i) => i).filter(i => i < 41 && A3[BILDER[i][1]] === art && i !== letzt); return { i: w[Math.random() * w.length | 0], m: Math.random() * 2 | 0, f: 1 } }
   const n = KREISE[art].length, k = seed ? tagNr(seed) : 0; return seed ? { a: art, i: folge('kreise' + art, 200)[mod(k, 200)], m: mod(Math.floor(k / 200), 8) } : { a: art, i: ohne(n, letzt), m: Math.random() * 8 | 0 }
 }
 const dreh = (i, w, m) => { let x = i % w, y = i / w | 0; if (m & 1) x = w - 1 - x; if (m & 2) y = w - 1 - y; if (m & 4) [x, y] = [y, x]; return y * w + x }
@@ -30,7 +36,7 @@ export function bau(typ, p) {
   else if (typ === 'tectonic') { const w = p.w; if (![5, 6, 8].includes(w)) throw Error('Raetsel'); const g = Z(p.g, w * w, 35), H = []; g.forEach((a, i) => (H[a] ??= []).push(i)); const nb = g.map((a, i) => { const x = i % w, y = i / w | 0, o = new Set(H[a]); for (let b = -1; b < 2; b++) for (let c = -1; c < 2; c++) if (x + b >= 0 && x + b < w && y + c >= 0 && y + c < w) o.add((y + c) * w + x + b); o.delete(i); return [...o] }); q = { v: Z(p.v, w * w, 5), l: Z(p.l, w * w, 5), g, H, nb, max: g.map(a => H[a].length), n: 5, w, h: w } }
   else if (typ === 'nono') { const B = BILDER[p.i], b = lies(B[2]).map(z => p.m ? z.reverse() : z); q = { b, l: b.flat(), name: B[0], pal: palette(B[2]), ...hinweise(b), w: 10, h: 10 } }
   else if (typ === 'kreuz') { const { w, h, W } = p; if (!(w > 2 && w < 10 && h > 2 && h < 10 && Array.isArray(W))) throw Error('Raetsel'); const l = Array(w * h).fill(0), nr = {}; let k = 0
-    const worte = W.map(([i, d, t]) => { if (!(i >= 0) || !/^[A-ZÄÖÜ]{2,9}$/.test(t)) throw Error('Raetsel'); const F = [...t].map((c, j) => { const f = i + (d ? w : 1) * j; if (f >= w * h) throw Error('Raetsel'); l[f] = N.ABC.indexOf(c); return f }); return { d: d ? 1 : 0, F, nr: nr[i] ??= ++k, frage: frage(t, p.th) || '' } }); q = { w, h, l, v: l.map(() => 0), worte, nr } }
+    const worte = W.map(([i, d, t]) => { if (!(i >= 0) || !/^[A-ZÄÖÜ]{2,9}$/.test(t)) throw Error('Raetsel'); const F = [...t].map((c, j) => { const f = i + (d ? w : 1) * j; if (f >= w * h) throw Error('Raetsel'); l[f] = N.ABC.indexOf(c); return f }); return { d: d ? 1 : 0, F, nr: nr[i] ??= ++k, frage: frage(t, p.th) || '' } }); q = { w, h, l, v: l.map(() => 0), worte, nr, vor: p.vor } }
   else if (typ === 'suche') { const { w, b, W } = p; if (!(w > 5 && w < 11) || !/^[A-ZÄÖÜ]+$/.test(b) || b.length !== w * w) throw Error('Raetsel'); q = { w, h: w, b, worte: W.map(([t, i, d]) => { if (!/^[A-ZÄÖÜ]{3,10}$/.test(t)) throw Error('Raetsel'); return { t, F: [...t].map((_, j) => i + d * j) } }) } }
   else if (typ === 'wort') { if (!/^[A-ZÄÖÜ]{5}$/.test(p.s) || !ARTEN[p.a]) throw Error('Raetsel'); q = { w: 5, h: p.a === 'schwer' ? 5 : 6, l: [...p.s].map(c => N.ABC.indexOf(c)), s: p.s, a: p.a } }
   else if (typ === 'kronen') { const w = p.w; if (![6, 7, 8].includes(w)) throw Error('Raetsel'); const g = Z(p.g, w * w, w - 1), c = Z(p.l, w, w - 1); q = { w, h: w, g, v: g.map(() => 0), l: g.map((_, i) => c[i / w | 0] === i % w ? 2 : 0) } }
@@ -39,11 +45,11 @@ export function bau(typ, p) {
   if (p.th && Object.hasOwn(HEFTE, p.th)) q.sym = HEFTE[p.th].sym; if (memo.size > 60) memo.clear(); memo.set(key, q); return q
 }
 export const anderesWort = p => ({ ...N.wort('n' + Math.random(), p.a, p.th, undefined, [p.s]), ...(p.th ? { th: p.th } : {}) })
-export const leer = (typ, q) => typ === 'suche' ? q.worte.map(() => 0) : typ === 'wort' ? [...Array(5 * q.h).fill(0), ...q.l.map((x, i) => q.a === 'leicht' && !i ? x : 0)] : typ === 'kreise' ? q.wege.map(() => []) : Array(q.w * q.h).fill(typ === 'nono' ? null : 0)
+export const leer = (typ, q) => typ === 'suche' ? q.worte.map(() => 0) : typ === 'wort' ? [...Array(5 * q.h).fill(0), ...q.l.map((x, i) => q.a === 'leicht' && !i ? x : 0)] : typ === 'kreise' ? q.wege.map(() => []) : typ === 'kreuz' && q.vor ? q.l.map((x, i) => q.worte.some(w => w.F[0] === i) ? x : 0) : Array(q.w * q.h).fill(typ === 'nono' ? null : 0)
 export const voll = (typ, q) => typ === 'suche' ? q.worte.map(() => 1) : typ === 'wort' ? [...q.l, ...Array(5 * q.h).fill(0)] : typ === 'kreise' ? q.wege.map(m => m.slice()) : q.l.map((x, i) => typ === 'nono' ? x : q.v[i] ? 0 : x)
 export const verbunden = (q, m, i) => m.length > 2 && q.ende[m[0]] === i && q.ende[m.at(-1)] === i && m[0] !== m.at(-1)
 export const zeilen = (q, e) => { let n = 0; while (n < q.h && e[n * 5]) n++; return n } // Wortraten: schon geratene Zeilen
-export const begonnen = (typ, q, e, n) => typ === 'kreise' ? e.some(m => m.length) : typ === 'wort' ? !!e[0] : e.some(x => x !== null && x) || n.some(x => x)
+export const begonnen = (typ, q, e, n) => typ === 'kreise' ? e.some(m => m.length) : typ === 'wort' ? !!e[0] : typ === 'kreuz' ? leer(typ, q).some((x, i) => x !== e[i]) : e.some(x => x !== null && x) || n.some(x => x)
 export function geloest(typ, q, e) {
   if (typ === 'suche') return e.every(x => x)
   if (typ === 'wort') { const n = zeilen(q, e), da = k => q.l.every((x, i) => e[k + i] === x); return (n > 0 && da(n * 5 - 5)) || da(q.h * 5) }
@@ -52,4 +58,9 @@ export function geloest(typ, q, e) {
   if (typ === 'kreise') return e.every((m, i) => verbunden(q, m, i)) && e.reduce((a, m) => a + m.length, 0) === q.w * q.h - q.X.length
   return q.l.every((x, i) => (q.v[i] || e[i]) === x)
 }
-export const falsch = (typ, q, e) => typ === 'kreise' || typ === 'suche' || typ === 'wort' ? [] : typ === 'kronen' ? e.map((x, i) => x && (x === 2) !== (q.l[i] === 2) ? i : -1).filter(i => i >= 0) : e.map((x, i) => typ === 'nono' ? x !== null && x !== q.l[i] : x && x !== q.l[i]).map((x, i) => x ? i : -1).filter(i => i >= 0)
+// Sofort rot wird nur, was nichts verraet: beim Halbmond Verstoesse gegen die Regeln, sonst falsche Kronen und Farben, aber keine falschen Kreuze. alle: fuer den Tipp
+function verstoss(q, e) {
+  const w = q.w, v = q.v.map((x, i) => x || e[i]), R = new Set(); for (let k = 0; k < w; k++) for (const F of [[...Array(w)].map((_, j) => k * w + j), [...Array(w)].map((_, j) => j * w + k)]) { for (let j = 0; j < w - 2; j++) if (v[F[j]] && v[F[j]] === v[F[j + 1]] && v[F[j]] === v[F[j + 2]]) for (const i of [0, 1, 2]) R.add(F[j + i]); for (const d of [1, 2]) { const G = F.filter(i => v[i] === d); if (G.length > w / 2) G.forEach(i => R.add(i)) } }
+  return [...R].filter(i => !q.v[i])
+}
+export const falsch = (typ, q, e, alle) => typ === 'mond' && !alle ? verstoss(q, e) : !alle && (typ === 'kronen' || typ === 'nono') ? e.map((x, i) => (typ === 'kronen' ? x === 2 : x) && x !== q.l[i] ? i : -1).filter(i => i >= 0) : typ === 'kreise' || typ === 'suche' || typ === 'wort' ? [] : typ === 'kronen' ? e.map((x, i) => x && (x === 2) !== (q.l[i] === 2) ? i : -1).filter(i => i >= 0) : e.map((x, i) => typ === 'nono' ? x !== null && x !== q.l[i] : x && x !== q.l[i]).map((x, i) => x ? i : -1).filter(i => i >= 0)

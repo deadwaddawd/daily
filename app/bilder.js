@@ -39,6 +39,16 @@ export const BILDER = [["Eine Tasse",1,"..s..s.......s..s.....s..s..............
 ["Eine Kirsche",2,"......ggg......gng....nnn.n......n...n....n....n...rrr..rrr.rprrrrprrrrrrrrrrrrrrrrrr.rrrr.rrr...rr."],
 ["Ein Flugzeug",1,"....ss........hh........ss.......ssss....rrrssrrr.rrrrssrrrr....ss........ss.......rrrr.....rrrrrr.."],
 ["Eine Eule",0,".n......n..nnnnnnnn..nyynnyyn..nyynnyyn..nnnoonnn..nnnnnnnn..nnnnnnnn..nnnnnnnn...nnnnnn....oo..oo.."],
-["Ein Schloss",2,"...ssss.....ss..ss....s....s....s....s..yyyyyyyyyyyyyyyyyyyyyyyykkyyyyyyyykkyyyyyyyyyyyyyyoooooooooo"]]
+["Ein Schloss",2,"...ssss.....ss..ss....s....s....s....s..yyyyyyyyyyyyyyyyyyyyyyyykkyyyyyyyykkyyyyyyyyyyyyyyoooooooooo"],
+["Eine Palme",2,".g.gg.gg...gggggggg.gg.gnng.ggg..gn.g..g....n........nn........n........nn......yyyyyyyyyybbbbbbbbbb"],
+["Ein Ufo",2,"...bbbb.....bbhhbb....bbbbbb...ssssssss.ssyssssyss.sssssyss....s..yy..yyy....yy..y......y.y........y"],
+["Ein Burger",0,"..oooooo...oooooooo.ooooooooooooooooooooggggggggggyyyyyyyyyynnnnnnnnnnnnnnnnnnnnoooooooooo.oooooooo."],
+["Ein Frosch",0,".kk....kk..kk....kk.gggggggggggggggggggggrrrrrrrrggggggggggg.gggggggg...gggggg..ggg.gg.gggggg....ggg"],
+["Eine Krabbe",2,"rr......rrr........rrr......rr.r.k..k.r..rrrrrrrr...rrrrrr...rrprrprr.r.rrrrrr.rr..r..r..r..r....r.."],
+["Ein Ballon",1,"...rrrr.....ryyyyr...rryyyyrr..rryyyyrr..rryyyyrr...ryyyyr.....ryyr......k..k......nnnn......nnnn..."],
+["Ein Vulkan",0,"...s.ss.....ssss........rr.......orro......nrrn.....nnrnnn....nnrnnn...nnnnnnnn.nnnnnnnnnngggggggggg"],
+["Eine Gitarre",2,".......kk.......kkk......nn.......nn.....oonno....ooooooo...oookkoo...ooookoo...oooooo.....oooo....."],
+["Eine Sonnenblume",2,"...yyyy.....yynnyy....ynnnny....ynnnny....yynnyy.....yyyy.......gg....gg..gg..gg.gggggggg....gggg..."],
+["Eine Ananas",1,"...g..g.......gg......gggggg.....yyyy.....yoyyoy....yyyyyy....oyyoyy....yyyyyy.....yoyy.......yy...."]]
 export const palette = t => [...new Set(t.replace(/\./g, ''))]
 export const lies = t => { const p = palette(t); return t.match(/.{10}/g).map(z => [...z].map(c => p.indexOf(c) + 1)) }

@@ -1,6 +1,6 @@
 // Offline spielen. Die Liste schreibt tools/release.mjs.
 // <liste>
-const APP = 'raetsel-9894a1528c', NR = 6
+const APP = 'raetsel-8c7bd8f5fe', NR = 7
 const FILES = ["./","LICENSES.txt","arbeit.js","artikel.js","bilder.js","bretter.js","farben.js","fonts/figtree-latin-wght-normal.woff2","fonts/manufacturing-consent-latin-400-normal.woff2","fonts/newsreader-latin-wght-italic.woff2","fonts/newsreader-latin-wght-normal.woff2","gen.js","hefte.js","icons/blatt-192.png","icons/blatt-512.png","icons/fuchs-192.png","icons/fuchs-512.png","icons/geist-192.png","icons/geist-512.png","icons/herz-192.png","icons/herz-512.png","icons/katze-192.png","icons/katze-512.png","icons/leitung-192.png","icons/leitung-512.png","icons/neun-192.png","icons/neun-512.png","icons/raster-192.png","icons/raster-512.png","icons/sieben-192.png","icons/sieben-512.png","icons/stein-192.png","icons/stein-512.png","icons/stift-192.png","icons/stift-512.png","icons/tectonic-192.png","icons/tectonic-512.png","icons/weg-192.png","icons/weg-512.png","konto.js","kreise.js","main.js","manifest.webmanifest","neue.js","raetsel.js","sichern.js","sound.js","style.css","symbol.js","tipp.js","version.js","woerter.js","worte.js"]
 // </liste>
 const mine = k => k.startsWith('raetsel-') // der Zwischenspeicher gehoert der ganzen Adresse, andere Apps nicht anfassen

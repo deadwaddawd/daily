@@ -80,3 +80,23 @@ Eine Eule
 .n......n.|.nnnnnnnn.|.nyynnyyn.|.nyynnyyn.|.nnnoonnn.|.nnnnnnnn.|.nnnnnnnn.|.nnnnnnnn.|..nnnnnn..|..oo..oo..
 Ein Schloss
 ...ssss...|..ss..ss..|..s....s..|..s....s..|yyyyyyyyyy|yyyyyyyyyy|yyyykkyyyy|yyyykkyyyy|yyyyyyyyyy|oooooooooo
+Eine Palme
+...gg.gg..|.gggggggg.|gg.gnng.gg|g..gn.g..g|....n.....|...nn.....|...n......|..nn......|yyyyyyyyyy|bbbbbbbbbb
+Ein Ufo
+...bbbb...|..bbhhbb..|..bbbbbb..|.ssssssss.|ssyssssyss|.ssssssss.|...y..y...|..y....y..|.y......y.|y........y
+Ein Burger
+..oooooo..|.oooooooo.|oooooooooo|oooooooooo|gggggggggg|yyyyyyyyyy|nnnnnnnnnn|nnnnnnnnnn|oooooooooo|.oooooooo.
+Ein Frosch
+.kk....kk.|.kk....kk.|gggggggggg|gggggggggg|grrrrrrrrg|gggggggggg|.gggggggg.|..gggggg..|ggg.gg.ggg|ggg....ggg
+Eine Krabbe
+rr......rr|r........r|rr......rr|.r.k..k.r.|.rrrrrrrr.|..rrrrrr..|.rrprrprr.|r.rrrrrr.r|r..r..r..r|..r....r..
+Ein Ballon
+...rrrr...|..ryyyyr..|.rryyyyrr.|.rryyyyrr.|.rryyyyrr.|..ryyyyr..|...ryyr...|...k..k...|...nnnn...|...nnnn...
+Ein Vulkan
+...s.ss...|..ssss....|....rr....|...orro...|...nrrn...|..nnrnnn..|..nnrnnn..|.nnnnrnnn.|nnnnnnnnnn|gggggggggg
+Eine Gitarre
+.......kk.|......kkk.|.....nn...|....nn....|.oonno....|ooooooo...|oookkoo...|ooookoo...|oooooo....|.oooo.....
+Eine Sonnenblume
+...yyyy...|..yynnyy..|..ynnnny..|..ynnnny..|..yynnyy..|...yyyy...|....gg....|gg..gg..gg|.gggggggg.|...gggg...
+Eine Ananas
+...g..g...|....gg....|..gggggg..|...yyyy...|..yoyyoy..|..yyyyyy..|..oyyoyy..|..yyyyyy..|...yoyy...|....yy....
