@@ -1,0 +1,6 @@
+// Die drei Farben der App, wie in der Karten-App
+export const FARBEN = {
+  gruen: { name: 'Grün', bg: '#1d3b33', tb: '#21443a', rim: '#587d70', tl: '#6f9588', ink: '#eef3ee', dim: '#a3bab0', a: '#e9d9a8', on: '#1c2f29', slot: '#416a5d', dk: '#294f44', sf: '#28493f', ln: '#587d7088', c2: '#c9705c', c3: '#8fb3a4', tief: '#0e211b' },
+  blaugrau: { name: 'Blaugrau', bg: '#202329', tb: '#252930', rim: '#5a6372', tl: '#77818f', ink: '#edeff2', dim: '#9aa3af', a: '#9fc3e8', on: '#17202a', slot: '#434a56', dk: '#30353f', sf: '#30363f', ln: '#5a637288', c2: '#d98a7c', c3: '#7c8798', tief: '#0d0f13' },
+  petrol: { name: 'Petrol', bg: '#12343f', tb: '#153b47', rim: '#5d8b97', tl: '#6f9ca8', ink: '#e6f1f2', dim: '#92b4bc', a: '#e6f1f2', on: '#12343f', slot: '#3f6b77', dk: '#1d4957', sf: '#1b4653', ln: '#5d8b9788', c2: '#e58f80', c3: '#6fa3b0', tief: '#071b22' }
+}

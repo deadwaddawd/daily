@@ -1,0 +1,23 @@
+// Offline spielen. Die Liste schreibt tools/release.mjs.
+// <liste>
+const APP = 'raetsel-77fdc0a17e', NR = 1
+const FILES = ["./","LICENSES.txt","arbeit.js","bilder.js","bretter.js","farben.js","fonts/figtree-latin-wght-normal.woff2","gen.js","icons/raster-192.png","icons/raster-512.png","icons/stein-192.png","icons/stein-512.png","icons/weg-192.png","icons/weg-512.png","kreise.js","main.js","manifest.webmanifest","raetsel.js","sichern.js","sound.js","style.css","symbol.js","tipp.js","version.js"]
+// </liste>
+const mine = k => k.startsWith('raetsel-') // der Zwischenspeicher gehoert der ganzen Adresse, andere Apps nicht anfassen
+addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))))
+// Eine neue Fassung uebernimmt erst, wenn das Spiel geschlossen wurde; ein offenes Raetsel bleibt also ungestoert
+addEventListener('message', e => { if (e.data === 'jetzt') skipWaiting() }) // „Aktualisieren“ unter „Über die App“
+addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => mine(k) && k !== APP).map(k => caches.delete(k)))).then(() => clients.claim())))
+// Selbst gewaehltes Symbol und eigener Name (symbol.js)
+async function manifest(q) {
+  const f = 'manifest.webmanifest', m = await (await (await caches.open(APP)).match(f) || await fetch(f)).json(), k = q.get('symbol'), n = (q.get('name') || '').slice(0, 14)
+  if (n) m.name = m.short_name = n
+  const farbe = { gruen: '#1d3b33', blaugrau: '#202329', petrol: '#12343f' }[q.get('farbe')]; if (farbe) m.theme_color = m.background_color = farbe
+  if (/^[a-z]+$/.test(k) && FILES.includes(`icons/${k}-512.png`)) m.icons = ['any', 'maskable'].flatMap(purpose => [192, 512].map(g => ({ src: `icons/${k}-${g}.png`, sizes: `${g}x${g}`, type: 'image/png', purpose })))
+  return new Response(JSON.stringify(m), { headers: { 'content-type': 'application/manifest+json' } })
+}
+addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return
+  if (u.pathname.endsWith('/manifest.webmanifest') && u.search) return e.respondWith(manifest(u.searchParams).catch(() => fetch(e.request)))
+  e.respondWith(caches.open(APP).then(async c => await c.match(e.request, { ignoreSearch: true }) || (e.request.mode === 'navigate' && await c.match('./')) || fetch(e.request)))
+})
