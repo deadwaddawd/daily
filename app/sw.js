@@ -1,11 +1,11 @@
 // Offline spielen. Die Liste schreibt tools/release.mjs.
 // <liste>
-const APP = 'raetsel-bb630b5668', NR = 2
+const APP = 'raetsel-acc5d3fe00', NR = 3
 const FILES = ["./","LICENSES.txt","arbeit.js","bilder.js","bretter.js","farben.js","fonts/figtree-latin-wght-normal.woff2","gen.js","icons/fuchs-192.png","icons/fuchs-512.png","icons/geist-192.png","icons/geist-512.png","icons/herz-192.png","icons/herz-512.png","icons/katze-192.png","icons/katze-512.png","icons/leitung-192.png","icons/leitung-512.png","icons/neun-192.png","icons/neun-512.png","icons/raster-192.png","icons/raster-512.png","icons/sieben-192.png","icons/sieben-512.png","icons/stein-192.png","icons/stein-512.png","icons/stift-192.png","icons/stift-512.png","icons/tectonic-192.png","icons/tectonic-512.png","icons/weg-192.png","icons/weg-512.png","kreise.js","main.js","manifest.webmanifest","raetsel.js","sichern.js","sound.js","style.css","symbol.js","tipp.js","version.js"]
 // </liste>
 const mine = k => k.startsWith('raetsel-') // der Zwischenspeicher gehoert der ganzen Adresse, andere Apps nicht anfassen
-addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))))
-// Eine neue Fassung uebernimmt erst, wenn das Spiel geschlossen wurde; ein offenes Raetsel bleibt also ungestoert
+addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => skipWaiting())))
+// Eine neue Fassung gilt ab dem naechsten Oeffnen. Die offene Seite hat schon alles geladen und laeuft ungestoert weiter
 addEventListener('message', e => { if (e.data === 'jetzt') skipWaiting() }) // „Aktualisieren“ unter „Über die App“
 addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => mine(k) && k !== APP).map(k => caches.delete(k)))).then(() => clients.claim())))
 // Selbst gewaehltes Symbol und eigener Name (symbol.js)
