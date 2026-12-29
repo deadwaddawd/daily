@@ -1,4 +1,5 @@
 // Zeichnet die vier Bretter als SVG. Alles in festen Einheiten, die Groesse kommt von aussen
+import { BILDER, lies } from './bilder.js'
 export const FA = ['#e9d9a8', '#e58f80', '#8cc7f0', '#93d6a4', '#c9a6e8', '#f0a95b', '#5fd0c8']
 const svg = (w, h, s, x, t) => `<svg viewBox="0 0 ${w} ${h}" width="${s}" height="${(s * h / w).toFixed(2)}" ${t ? `role="img" aria-label="${t}"` : 'aria-hidden="true"'}>${x}</svg>`
 const tx = (x, y, t, s, f = 'var(--ink)', w = 600) => `<text x="${x}" y="${(y + s * .35).toFixed(1)}" font-size="${s}" font-weight="${w}" text-anchor="middle" fill="${f}">${t}</text>`
@@ -49,8 +50,18 @@ export function kreise(q, size, { e = [], griff = -1, zahl = true, haus = [] } =
   return svg(w * c, h * c, size, t + `<rect x="1.2" y="1.2" width="${w * c - 2.4}" height="${h * c - 2.4}" rx="12" fill="none" stroke="var(--tl)" stroke-width="2.4"/>`, 'Schaltkreise')
 }
 export const BRETT = { sudoku, tectonic, nono, kreise }
+const grund = f => `<rect width="100" height="100" fill="${f}"/>`, punkte = (name, f, g = 5.6) => lies(BILDER.find(b => b[0] === name)[2]).flatMap((z, y) => z.map((v, x) => v ? `<rect x="${(50 + (x - 5) * g).toFixed(1)}" y="${(50 + (y - 5) * g).toFixed(1)}" width="${g + .5}" height="${g + .5}" fill="${f}"/>` : '')).join('')
 export const ZEICHEN = {
   raster: `<rect width="100" height="100" fill="#1d3b33"/><g stroke="#6f9588" stroke-width="2.5" fill="none"><rect x="20" y="20" width="60" height="60" rx="9"/><path d="M50 20v60M20 50h60"/></g>${tx(35, 35, 5, 23, '#eef3ee')}<rect x="55" y="25" width="20" height="20" rx="4" fill="#e9d9a8"/>${L('M29 65h12', '#e58f80', 7)}<circle cx="28" cy="65" r="5.5" fill="#e58f80"/><circle cx="42" cy="65" r="5.5" fill="#e58f80"/>${tx(65, 65, 2, 23, '#e9d9a8')}`,
   stein: `<rect width="100" height="100" fill="#e9d9a8"/>${[[1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [1, 2]].map(([x, y]) => `<rect x="${21 + x * 20}" y="${21 + y * 20}" width="17.5" height="17.5" rx="4" fill="#1d3b33"/>`).join('')}`,
-  weg: `<rect width="100" height="100" fill="#1d3b33"/>${L('M28 72V28H72V50H50V72H72', '#e9d9a8', 9)}<circle cx="28" cy="72" r="9.5" fill="#e58f80"/><circle cx="72" cy="72" r="9.5" fill="#e58f80"/>`
+  weg: `<rect width="100" height="100" fill="#1d3b33"/>${L('M28 72V28H72V50H50V72H72', '#e9d9a8', 9)}<circle cx="28" cy="72" r="9.5" fill="#e58f80"/><circle cx="72" cy="72" r="9.5" fill="#e58f80"/>`,
+  fuchs: grund('#202329') + punkte('Ein Fuchs', '#f0a95b'),
+  katze: grund('#12343f') + punkte('Eine Katze', '#e9d9a8'),
+  geist: grund('#c9a6e8') + punkte('Ein Geist', '#2a2140'),
+  herz: grund('#e9d9a8') + punkte('Ein Herz', '#c8553d'),
+  neun: grund('#202329') + [0, 1, 2].flatMap(y => [0, 1, 2].map(x => `<rect x="${21 + x * 20}" y="${21 + y * 20}" width="17.500" height="17.500" rx="5" fill="${FA[[0, 2, 3, 4, 1, 5, 6, 0, 2][y * 3 + x]]}"/>`)).join(''),
+  leitung: grund('#12343f') + L('M24 38H50V24', '#f0a95b', 9) + L('M76 34V56H40V76', '#8cc7f0', 9) + L('M24 58V76', '#93d6a4', 9) + L('M60 76H76', '#e58f80', 9),
+  tectonic: grund('#93d6a4') + `<path d="M22 22h37.300v18.700H40.700v37.300H22z" fill="#1d3b33"/><path d="M64 22h14v56H45.500V45.500H64z" fill="#eef3ee"/>` + tx(31.500, 60, 1, 19, '#93d6a4', 700) + tx(62, 62, 4, 24, '#1d3b33', 700),
+  sieben: grund('#e58f80') + `<rect x="22" y="22" width="56" height="56" rx="13" fill="#202329"/>` + tx(50, 50, 7, 42, '#e58f80', 700),
+  stift: grund('#8cc7f0') + `<g transform="rotate(45 50 50)"><rect x="41" y="18" width="18" height="11" rx="4" fill="#e58f80"/><rect x="41" y="30" width="18" height="34" fill="#12343f"/><path d="M41 64h18L50 83z" fill="#f6ecd0"/><path d="M46.800 76.200h6.400L50 83z" fill="#12343f"/></g>`
 }

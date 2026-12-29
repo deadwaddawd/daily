@@ -1,7 +1,7 @@
 // Offline spielen. Die Liste schreibt tools/release.mjs.
 // <liste>
-const APP = 'raetsel-77fdc0a17e', NR = 1
-const FILES = ["./","LICENSES.txt","arbeit.js","bilder.js","bretter.js","farben.js","fonts/figtree-latin-wght-normal.woff2","gen.js","icons/raster-192.png","icons/raster-512.png","icons/stein-192.png","icons/stein-512.png","icons/weg-192.png","icons/weg-512.png","kreise.js","main.js","manifest.webmanifest","raetsel.js","sichern.js","sound.js","style.css","symbol.js","tipp.js","version.js"]
+const APP = 'raetsel-bb630b5668', NR = 2
+const FILES = ["./","LICENSES.txt","arbeit.js","bilder.js","bretter.js","farben.js","fonts/figtree-latin-wght-normal.woff2","gen.js","icons/fuchs-192.png","icons/fuchs-512.png","icons/geist-192.png","icons/geist-512.png","icons/herz-192.png","icons/herz-512.png","icons/katze-192.png","icons/katze-512.png","icons/leitung-192.png","icons/leitung-512.png","icons/neun-192.png","icons/neun-512.png","icons/raster-192.png","icons/raster-512.png","icons/sieben-192.png","icons/sieben-512.png","icons/stein-192.png","icons/stein-512.png","icons/stift-192.png","icons/stift-512.png","icons/tectonic-192.png","icons/tectonic-512.png","icons/weg-192.png","icons/weg-512.png","kreise.js","main.js","manifest.webmanifest","raetsel.js","sichern.js","sound.js","style.css","symbol.js","tipp.js","version.js"]
 // </liste>
 const mine = k => k.startsWith('raetsel-') // der Zwischenspeicher gehoert der ganzen Adresse, andere Apps nicht anfassen
 addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))))
