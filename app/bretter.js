@@ -18,7 +18,7 @@ export function sudoku(q, size, { e = [], n = [], sel = -1, haus = [], rot = [] 
     if (f) t += `<rect x="${x * 50 + 1}" y="${y * 50 + 1}" width="48" height="48" fill="${f}"/>`
     if (w[i] && q.sym) t += zeichen(q, w[i], x * 50 + 25, y * 50 + 25, 36) + (rot.includes(i) ? `<rect x="${x * 50 + 3}" y="${y * 50 + 3}" width="44" height="44" fill="none" stroke="var(--red)" stroke-width="4"/>` : '')
     else if (w[i]) t += tx(x * 50 + 25, y * 50 + 25, w[i], 29, rot.includes(i) ? i === sel ? 'var(--rot)' : 'var(--red)' : i === sel ? 'var(--on)' : q.v[i] ? 'var(--ink)' : 'var(--p)', q.v[i] ? 600 : 500)
-    else if (n[i]) t += bits(n[i]).map(d => q.sym ? zeichen(q, d, x * 50 + 10 + (d - 1) % 3 * 15, y * 50 + 10 + ((d - 1) / 3 | 0) * 15, 13) : tx(x * 50 + 10 + (d - 1) % 3 * 15, y * 50 + 11 + ((d - 1) / 3 | 0) * 14, d, 13.5, i === sel ? 'var(--on)' : 'var(--dim)', 500)).join('')
+    else if (n[i]) t += bits(n[i]).map(d => tx(x * 50 + 10 + (d - 1) % 3 * 15, y * 50 + 11 + ((d - 1) / 3 | 0) * 14, d, 13.5, i === sel ? 'var(--on)' : 'var(--dim)', 500)).join('')
   }
   for (let k = 1; k < 9; k++) t += L(`M${k * 50} 2V448M2 ${k * 50}H448`, k % 3 ? 'var(--ln)' : 'var(--rim)', k % 3 ? 1 : 2.4)
   return svg(450, 450, size, t + `<rect x="1.2" y="1.2" width="447.6" height="447.6"  fill="none" stroke="var(--rim)" stroke-width="2.6"/>`, 'Sudoku')
@@ -31,7 +31,7 @@ export function tectonic(q, size, { e = [], n = [], sel = -1, haus = [], rot = [
     if (i === sel || haus.includes(i) || (z && v === z)) t += `<rect x="${x + 5}" y="${y + 5}" width="${c - 10}" height="${c - 10}" rx="8" fill="${i === sel ? 'var(--a)' : 'none'}" stroke="var(--a)" stroke-width="${i === sel || haus.includes(i) ? 2 : 1}"/>`
     if (v && q.sym) t += zeichen(q, v, x + 30, y + 30, 40) + (rot.includes(i) ? `<rect x="${x + 5}" y="${y + 5}" width="50" height="50" fill="none" stroke="var(--red)" stroke-width="4"/>` : '')
     else if (v) t += tx(x + 30, y + 30, v, 31, rot.includes(i) ? i === sel ? 'var(--rot)' : 'var(--red)' : i === sel ? 'var(--on)' : q.v[i] ? 'var(--ink)' : 'var(--p)', q.v[i] ? 650 : 500)
-    else if (n[i]) t += bits(n[i]).map(d => q.sym ? zeichen(q, d, x + 14 + (d - 1) % 3 * 16, y + 18 + ((d - 1) / 3 | 0) * 22, 15) : tx(x + 15 + (d - 1) % 3 * 15, y + 18 + ((d - 1) / 3 | 0) * 20, d, 16, i === sel ? 'var(--on)' : 'var(--dim)', 500)).join('')
+    else if (n[i]) t += bits(n[i]).map(d => tx(x + 15 + (d - 1) % 3 * 15, y + 18 + ((d - 1) / 3 | 0) * 20, d, 16, i === sel ? 'var(--on)' : 'var(--dim)', 500)).join('')
   }
   for (let i = 0; i < w * h; i++) { const x = i % w, y = i / w | 0, a = g[i] === g[i + 1], b = g[i] === g[i + w]; if (x < w - 1) t += L(`M${(x + 1) * c} ${y * c}v${c}`, a ? 'var(--ln)' : 'var(--rim)', a ? 1 : 3); if (y < h - 1) t += L(`M${x * c} ${(y + 1) * c}h${c}`, b ? 'var(--ln)' : 'var(--rim)', b ? 1 : 3) }
   const id = 'r' + Math.random().toString(36).slice(2, 8); return svg(w * c + 4, h * c + 4, size, `${vorlage(q)}<g transform="translate(2 2)"><clipPath id="${id}"><rect width="${w * c}" height="${h * c}" /></clipPath><g clip-path="url(#${id})">${t}</g><rect width="${w * c}" height="${h * c}"  fill="none" stroke="var(--rim)" stroke-width="3"/></g>`, 'Tectonic')

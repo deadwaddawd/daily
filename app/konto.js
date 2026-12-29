@@ -1,5 +1,5 @@
 // Niveau, Muenzen und Serie. Rechnet nur, zeigt nichts an
-export const START = 100, PREIS = { tipp: 10, serie: 50, raetsel: 20 }, WOCHE = 50, ALLE = 30, ZURUECK = 4
+export const START = 100, PREIS = { tipp: 10, serie: 50, raetsel: 20 }, WOCHE = 50, ALLE = 30, ZURUECK = 4, MORGENS = 40
 export const EP = { leicht: 20, mittel: 30, schwer: 50 }, MZ = { leicht: 30, mittel: 35, schwer: 40 }
 // Von Stufe n zur naechsten: 80, 100, 120, ...
 export function niveau(ep) { let n = 1, r = Math.max(0, Math.floor(ep) || 0); while (r >= 60 + 20 * n) { r -= 60 + 20 * n; n++ } return { n, r, von: 60 + 20 * n } }

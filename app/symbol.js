@@ -1,7 +1,7 @@
 // Symbol und Name auf dem Startbildschirm. Das Handy liest beides beim Hinzufuegen aus der Seite; fuers Manifest setzt sw.js die Werte ein
 import { FARBEN } from './farben.js'
 export const SYMBOLE = { blatt: ['Zeitung', 'blatt'], raster: ['Raster', 'raster'], stein: ['Stein', 'stein'], weg: ['Weg', 'weg'], neun: ['Bunt', 'neun'], leitung: ['Leitungen', 'leitung'], tectonic: ['Tectonic', 'tectonic'], sieben: ['Sieben', 'sieben'], stift: ['Stift', 'stift'], fuchs: ['Fuchs', 'fuchs'], katze: ['Katze', 'katze'], geist: ['Geist', 'geist'], herz: ['Herz', 'herz'] }
-export const NAME = 'Daily Logik', WERK = 'blatt', LANG = 14
+export const NAME = 'Daily', WERK = 'blatt', LANG = 14
 export const sauber = t => typeof t === 'string' ? t.normalize('NFC').replace(/[^\p{L}\p{N} .,!?&+'’\-]/gu, '').replace(/\s+/g, ' ').trimStart().slice(0, LANG) : ''
 export const nameVon = o => sauber(o.titel).trim() || NAME
 export const symbolVon = o => Object.hasOwn(SYMBOLE, o.zeichen) ? o.zeichen : WERK

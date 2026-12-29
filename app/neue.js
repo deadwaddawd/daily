@@ -2,20 +2,24 @@
 import { rng } from './gen.js'; import { WORTE, ALLE, FUENF } from './worte.js'
 const misch = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a }
 export const ABC = ' ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ'
-export function kreuz(seed, art, th) {
-  const r = rng(seed + 'kreuz'), max = { leicht: 6, mittel: 8, schwer: 10 }[art], B = 9, H = 9, liste = (th ? WORTE[th] : ALLE).map(x => x[0]).filter(w => w.length < 9); let best = null
+// Zwei Woerter passen nicht zusammen, wenn eins im anderen steckt oder in dessen Frage vorkommt
+const FR = new Map(ALLE.map(([w, f]) => [w, f.toUpperCase()])), stoert = (a, b) => a.includes(b) || b.includes(a) || FR.get(a).includes(b) || FR.get(b).includes(a)
+const mische = (s, a) => misch(a, rng(s))
+// nr: Tag. Jeder Tag bekommt ein anderes Stueck der Liste, so kommt ein Wort fruehestens nach vier Tagen wieder. ohne: diese Woerter nicht
+export function kreuz(seed, art, th, nr, ohne = []) {
+  const r = rng(seed + 'kreuz'), max = { leicht: 6, mittel: 8, schwer: 10 }[art], B = 9, H = 9, alle = (th ? WORTE[th] : mische('kreuzworte', ALLE)).map(x => x[0]).filter(w => w.length < 9 && !ohne.includes(w)), s0 = nr === undefined ? 0 : ((nr * 75) % alle.length + alle.length) % alle.length, liste = nr === undefined ? alle : [...alle, ...alle].slice(s0, s0 + 75); let best = null
   for (let v = 0; v < 50; v++) {
     const g = new Map(), W = [], ws = misch(liste, r), at = (x, y) => g.get(y * 40 + x); let x0 = 0, x1 = 0, y0 = 0, y1 = 0
     const passt = (w, x, y, d) => { const dx = d ? 0 : 1, dy = d ? 1 : 0, ex = x + dx * (w.length - 1), ey = y + dy * (w.length - 1); if (x < 0 || y < 0 || Math.max(x1, ex) - Math.min(x0, x) >= B || Math.max(y1, ey) - Math.min(y0, y) >= H || at(x - dx, y - dy) || at(ex + dx, ey + dy)) return -1; let k = 0; for (let i = 0; i < w.length; i++) { const X = x + dx * i, Y = y + dy * i, c = at(X, Y); if (c) { if (c !== w[i]) return -1; k++ } else if (at(X + dy, Y + dx) || at(X - dy, Y - dx)) return -1 } return k === w.length ? -1 : k }
     const setz = (w, x, y, d) => { for (let i = 0; i < w.length; i++) g.set((y + (d ? i : 0)) * 40 + x + (d ? 0 : i), w[i]); W.push([x, y, d, w]); x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, d ? x : x + w.length - 1); y1 = Math.max(y1, d ? y + w.length - 1 : y) }
     const e = ws.findIndex(w => w.length > 4 && w.length < 9), erst = ws.splice(e, 1)[0]; x0 = x1 = 12; y0 = y1 = 12; setz(erst, 12, 12, 0)
-    for (let q = 0; q < 2 && W.length < max; q++) for (const w of ws) { if (W.length >= max) break; if (W.some(z => z[3] === w)) continue; let b = null; for (const [c, z] of g) for (let i = 0; i < w.length; i++) if (w[i] === z) for (const d of [0, 1]) { const x = c % 40 - (d ? 0 : i), y = (c / 40 | 0) - (d ? i : 0), k = passt(w, x, y, d); if (k > 0 && (!b || k + r() * .5 > b.k)) b = { k, x, y, d } } if (b) setz(w, b.x, b.y, b.d) }
+    for (let q = 0; q < 2 && W.length < max; q++) for (const w of ws) { if (W.length >= max) break; if (W.some(z => stoert(z[3], w))) continue; let b = null; for (const [c, z] of g) for (let i = 0; i < w.length; i++) if (w[i] === z) for (const d of [0, 1]) { const x = c % 40 - (d ? 0 : i), y = (c / 40 | 0) - (d ? i : 0), k = passt(w, x, y, d); if (k > 0 && (!b || k + r() * .5 > b.k)) b = { k, x, y, d } } if (b) setz(w, b.x, b.y, b.d) }
     const kr = W.reduce((a, w) => a + w[3].length, 0) - g.size, wert = W.length * 10 + kr * 4 - Math.abs((x1 - x0) - (y1 - y0)); if (!best || wert > best.wert) best = { wert, w: x1 - x0 + 1, h: y1 - y0 + 1, W: W.map(([x, y, d, w]) => [(y - y0) * (x1 - x0 + 1) + x - x0, d, w]) }
   }
   best.W.sort((a, b) => a[0] - b[0] || a[1] - b[1]); return { w: best.w, h: best.h, W: best.W, ...(th ? { th } : {}) }
 }
 export function suche(seed, art, th) {
-  const r = rng(seed + 'suche'), w = { leicht: 7, mittel: 8, schwer: 9 }[art], anz = { leicht: 5, mittel: 6, schwer: 8 }[art], R = { leicht: [1, w], mittel: [1, w, w + 1, 1 - w], schwer: [1, w, w + 1, 1 - w, -1, -w, -w - 1, w - 1] }[art], tab = th ? WORTE[th] : WORTE[Object.keys(WORTE)[r() * 4 | 0]]
+  const r = rng(seed + 'suche'), w = { leicht: 7, mittel: 8, schwer: 9 }[art], anz = { leicht: 5, mittel: 6, schwer: 8 }[art], R = { leicht: [1, w], mittel: [1, w, w + 1, 1 - w], schwer: [1, w, w + 1, 1 - w, -1, -w, -w - 1, w - 1] }[art], tab = th ? WORTE[th] : WORTE[Object.keys(WORTE)[r() * 8 | 0]]
   for (;;) { const b = Array(w * w).fill(''), W = []; for (const [wort] of misch(tab, r).filter(x => x[0].length > 3 && x[0].length <= w - (art === 'leicht' ? 1 : 0))) { if (W.length === anz) break; if (W.some(z => z[0].includes(wort) || wort.includes(z[0]))) continue
       const m = []; for (let i = 0; i < w * w; i++) for (const d of R) { const dy = Math.round(d / w), dx = d - dy * w, x = i % w + dx * (wort.length - 1), y = (i / w | 0) + dy * (wort.length - 1); if (x < 0 || y < 0 || x >= w || y >= w) continue; let ok = true, k = 0; for (let j = 0; ok && j < wort.length; j++) { const c = b[i + d * j]; if (c) { ok = c === wort[j]; k++ } } if (ok && k < wort.length) m.push([i, d, k + r()]) }
       if (!m.length) continue; m.sort((p, q) => q[2] - p[2]); const [i, d] = m[r() * Math.min(m.length, 12) | 0]; for (let j = 0; j < wort.length; j++) b[i + d * j] = wort[j]; W.push([wort, i, d]) }
@@ -23,7 +27,9 @@ export function suche(seed, art, th) {
     if (W.every(([x]) => zaehl(b.join(''), w, x) === 1)) return { w, h: w, b: b.join(''), W } }
 }
 export function zaehl(b, w, wort) { let n = 0; for (let i = 0; i < b.length; i++) if (b[i] === wort[0]) for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) if (dx || dy) { let j = 0; for (; j < wort.length; j++) { const x = i % w + dx * j, y = (i / w | 0) + dy * j; if (x < 0 || y < 0 || x >= w || y >= b.length / w || b[y * w + x] !== wort[j]) break } if (j === wort.length) n++ } return n }
-export function wort(seed, art, th) { const r = rng(seed + 'wort'), l = th ? WORTE[th].map(x => x[0]).filter(w => w.length === 5) : [...new Set([...ALLE.map(x => x[0]).filter(w => w.length === 5), ...FUENF])]; return { s: l[r() * l.length | 0], a: art } }
+export const ZIELE = [...new Set([...ALLE.map(x => x[0]).filter(w => w.length === 5), ...FUENF])]
+// nr: Tag. Feste gemischte Reihenfolge, jedes Wort kommt erst wieder, wenn alle dran waren
+export function wort(seed, art, th, nr, ohne = []) { const r = rng(seed + 'wort'), l = th ? WORTE[th].map(x => x[0]).filter(w => w.length === 5 && !ohne.includes(w)) : ZIELE; return { s: nr === undefined ? l[r() * l.length | 0] : mische('ziele', l)[(nr % l.length + l.length) % l.length], a: art } }
 // Kronen: je Zeile, Spalte und Land eine, keine beruehrt eine andere. Liefert bis zu max Loesungen
 export function kronenLoesen(g, w, max = 2) { const aus = [], c = []; const geh = (y, sp, la) => { if (aus.length >= max) return; if (y === w) { aus.push(c.slice()); return } for (let x = 0; x < w; x++) { const a = g[y * w + x]; if (sp >> x & 1 || la >> a & 1 || (y && Math.abs(c[y - 1] - x) < 2)) continue; c[y] = x; geh(y + 1, sp | 1 << x, la | 1 << a) } }; geh(0, 0, 0); return aus }
 export function kronen(seed, art, th) {

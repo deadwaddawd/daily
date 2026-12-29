@@ -292,3 +292,8 @@ Apache License
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+
+----------------------------------------
+Wörterliste für das Wortraten: all-the-german-words 1.1.0, MIT-Lizenz, abgeleitet aus dem deutschen Wiktionary (CC BY-SA)
+https://www.npmjs.com/package/all-the-german-words
