@@ -1,4 +1,6 @@
-Schrift: Figtree
+Schriften: Figtree, Newsreader, Manufacturing Consent
+Copyright 2019 The Manufacturing Consent Project Authors (https://github.com/googlefonts/manufacturing-consent-font)
+Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
 Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------

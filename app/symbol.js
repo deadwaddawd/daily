@@ -1,7 +1,7 @@
 // Symbol und Name auf dem Startbildschirm. Das Handy liest beides beim Hinzufuegen aus der Seite; fuers Manifest setzt sw.js die Werte ein
 import { FARBEN } from './farben.js'
-export const SYMBOLE = { raster: ['Raster', 'raster'], stein: ['Stein', 'stein'], weg: ['Weg', 'weg'], neun: ['Bunt', 'neun'], leitung: ['Leitungen', 'leitung'], tectonic: ['Tectonic', 'tectonic'], sieben: ['Sieben', 'sieben'], stift: ['Stift', 'stift'], fuchs: ['Fuchs', 'fuchs'], katze: ['Katze', 'katze'], geist: ['Geist', 'geist'], herz: ['Herz', 'herz'] }
-export const NAME = 'Daily Logik', WERK = 'raster', LANG = 14
+export const SYMBOLE = { blatt: ['Zeitung', 'blatt'], raster: ['Raster', 'raster'], stein: ['Stein', 'stein'], weg: ['Weg', 'weg'], neun: ['Bunt', 'neun'], leitung: ['Leitungen', 'leitung'], tectonic: ['Tectonic', 'tectonic'], sieben: ['Sieben', 'sieben'], stift: ['Stift', 'stift'], fuchs: ['Fuchs', 'fuchs'], katze: ['Katze', 'katze'], geist: ['Geist', 'geist'], herz: ['Herz', 'herz'] }
+export const NAME = 'Daily Logik', WERK = 'blatt', LANG = 14
 export const sauber = t => typeof t === 'string' ? t.normalize('NFC').replace(/[^\p{L}\p{N} .,!?&+'’\-]/gu, '').replace(/\s+/g, ' ').trimStart().slice(0, LANG) : ''
 export const nameVon = o => sauber(o.titel).trim() || NAME
 export const symbolVon = o => Object.hasOwn(SYMBOLE, o.zeichen) ? o.zeichen : WERK
@@ -9,7 +9,7 @@ export const bild = (k, g = 192) => `icons/${SYMBOLE[k][1]}-${g}.png`
 export const alsText = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
 const werte = o => new URLSearchParams({ symbol: symbolVon(o), name: nameVon(o), farbe: o.farbe })
 export function anwenden(o) {
-  const k = symbolVon(o), n = nameVon(o), eigen = k !== WERK || n !== NAME || o.farbe !== 'gruen', setz = (sel, a, v) => { const e = document.querySelector(sel); if (e && e.getAttribute(a) !== v) e.setAttribute(a, v) }
+  const k = symbolVon(o), n = nameVon(o), eigen = k !== WERK || n !== NAME || o.farbe !== 'morgen', setz = (sel, a, v) => { const e = document.querySelector(sel); if (e && e.getAttribute(a) !== v) e.setAttribute(a, v) }
   setz('link[rel=icon]', 'href', bild(k)); setz('link[rel=apple-touch-icon]', 'href', bild(k)); setz('meta[name=apple-mobile-web-app-title]', 'content', n)
   setz('link[rel=manifest]', 'href', 'manifest.webmanifest' + (eigen ? '?' + werte(o) : '')); document.title = n
 }

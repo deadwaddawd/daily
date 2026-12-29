@@ -1,0 +1,82 @@
+Eine Tasse
+..s..s....|...s..s...|..s..s....|..........|rrrrrrr...|ryryryrrr.|rrrrrrr..r|rrrrrrrrr.|.rrrrr....|nnnnnnnn..
+Ein Segelboot
+....n.....|....nr....|....nrr...|....nrrr..|....nrrrr.|....nrrrrr|....n.....|nnnnnnnnnn|.nnnnnnnn.|bbbbbbbbbb
+Ein Haus
+....rr.nn.|...rrrrnn.|..rrrrrrn.|.rrrrrrrr.|rrrrrrrrrr|.yyyyyyyy.|.yhhyynny.|.yhhyynny.|.yyyyynny.|gggggggggg
+Ein Pilz
+...rrrr...|.rrryyrrr.|.ryyrrrrr.|rryyrrryyr|rrrrrrryyr|rrrrrrrrrr|...ssss...|...ssss...|...ssss...|gggggggggg
+Ein Schlüssel
+.yyyy.....|yy..yy....|y....y....|yy..yy....|.yyyy.....|..oo......|..oooo....|..oo......|..ooooo...|..oo......
+Eine Ente
+...yyy....|..yyyyy...|..yykyy...|ooyyyy....|..yyyy...y|...yyyyyyy|..yyyyyyyy|..yyyyyyyy|bbbbbbbbbb|bbbbbbbbbb
+Eine Birne
+.....nn...|....nngg..|....yygg..|...yyyy...|...yyyy...|..yyyyyy..|.yyyyyyyy.|.yyyyyyyy.|.yyyyyyyy.|..yyyyyy..
+Ein Fuchs
+oo......oo|ooo....ooo|oooooooooo|oooooooooo|ookooookoo|oooooooooo|.ssooooss.|..ssooss..|...ssss...|....kk....
+Ein Anker
+...rrrr...|...r..r...|...rrrr...|.bbbbbbbb.|....bb....|....bb....|bb..bb..bb|bbb.bb.bbb|.bbbbbbbb.|...bbbb...
+Eine Katze
+n..n......|nnnn......|gngn.....n|pnnn.....n|.nnn....nn|.nnnnnnn..|.nnnnnnnn.|.nnnnnnnn.|.nn...nnn.|.ss...sss.
+Ein Herz
+..........|.rrr..rrr.|rpprrrrrrr|rprrrrrrrr|rrrrrrrrrr|.rrrrrrrr.|..rrrrrr..|...rrrr...|....rr....|..........
+Ein Fisch
+..........|...oooo..r|..ooyooorr|.koyyoorrr|oooyoooorr|oooooooorr|.oooyoorrr|..ooyyoorr|...oooo..r|..........
+Ein Tannenbaum
+....yy....|...gggg...|..ggrggg..|...gggg...|..ggggbg..|.ggrggggg.|..ggggrg..|.gbgggggg.|gggggrgggg|....nn....
+Eine Rakete
+....rr....|...rrrr...|...sbbs...|...sbbs...|...ssss...|...ssss...|..rssssr..|.rrssssrr.|.rr.oo.rr.|....yy....
+Ein Regenschirm
+....kk....|..rryyrr..|.rrryyrrr.|rrryyyyrrr|rrryyyyrrr|r...kk...r|....kk....|....kk....|.k..kk....|.kkkk.....
+Ein Schneemann
+...kkkk...|..kkkkkk..|...hhhh...|...hohh...|..rrrrrr..|.hhhhhhhh.|.hhhhkhhh.|.hhhhhhhh.|.hhhhkhhh.|..hhhhhh..
+Ein Auto
+..........|...rrrr...|..rhhrhr..|.rrhhrhhr.|rrrrrrrrrr|yrrrrrrrrr|rrrrrrrrrr|.kk....kk.|.kk....kk.|..........
+Ein Apfel
+.....nn...|....nngg..|.rrrnrrr..|rrrrrrrrr.|rppprrrrr.|rpprrrrrr.|rrrrrrrrr.|rrrrrrrrr.|.rrrrrrr..|..rr.rr...
+Eine Glocke
+....rr....|...yyyy...|..yyyyyy..|..yyyyyy..|..yyyyyy..|..oooooo..|.yyyyyyyy.|yyyyyyyyyy|....nn....|....nn....
+Ein Pokal
+..yyyyyy..|yyyyyyyyyy|y.yyrryy.y|yy.yrry.yy|.yyyyyyyy.|...yyyy...|....yy....|....yy....|...nnnn...|..nnnnnn..
+Eine Kerze
+....y.....|....yy....|...yoy....|....k.....|...rrrr...|...rrrr...|...rrrr...|...rrrr.nn|.nnnnnnnn.|..nnnnnn..
+Ein Hut
+..........|...kkkk...|...kkkk...|...kkkk...|...kkkk...|...rrrr...|...rrrr...|..........|kkkkkkkkkk|.kkkkkkkk.
+Ein Schmetterling
+oo......oo|ooo.kk.ooo|oyoookkooo|.oookkooo.|..ookkoo..|...bkkb...|.bbbkkbbb.|bbbb..bbbb|bbb....bbb|.b......b.
+Ein Dino
+.....gggg.|.....gkggg|.....ggggg|.....ggg..|g...yygg..|gg.gyyggg.|ggggyygg..|.gggyygg..|..gg.gg...|..gg.gg...
+Ein Wal
+.......h.h|........h.|.bbbb...h.|bbbbbb..b.|bkbbbbbbb.|bbbbbbbbb.|sssbbbbb..|.ssssbbb..|..........|..........
+Ein Kaktus
+....pp....|....gg..pp|gg..gg..gg|gg..gg..gg|gg..gggggg|gggggg....|....gg....|..oooooo..|..oooooo..|...oooo...
+Eine Brille
+..........|..........|r........r|r........r|rrrrrrrrrr|rhhrrrrhhr|rhhr..rhhr|rrrr..rrrr|..........|..........
+Ein Gewitter
+...sssss..|.ssssssss.|ssssssssss|ssssssssss|....yyy...|...yyy....|..yyyyy...|....yy....|...yy.....|...y......
+Ein Schiff
+......rr..|......rr..|...rr.rr..|...rr.rr..|...sssss..|..sssssss.|kkkkkkkkkk|kkyykkyykk|.kkkkkkkk.|..kkkkkk..
+Ein Geist
+...vvvv...|..vvvvvv..|.vvvvvvvv.|.vyyvvyyv.|.vyyvvyyv.|.vvvvvvvv.|.vvvkkvvv.|.vvvvvvvv.|.vvvvvvvv.|.v.vv.vv..
+Ein Schwan
+..sss.....|.ok.ss....|.o..ss....|....ss....|...ss.....|..ss..sss.|..ssssssss|..sssssss.|bbbbbbbbbb|bbbbbbbbbb
+Ein Roboter
+....rr....|.ssssssss.|.syyssyys.|.ssssssss.|.ssssssss.|.ssssssss.|....kk....|bbbbbbbbbb|b.bbbbbb.b|..kk..kk..
+Eine Krone
+..........|r...bb...r|yy..yy..yy|yyy.yy.yyy|yyyyyyyyyy|yyrryybbyy|yyyyyyyyyy|..........|oooooooooo|..........
+Ein Eis
+...pppp...|..pppppp..|.pppppppp.|.nnnnnnnn.|.nnnnnnnn.|..nnnnnn..|..oooooo..|...oooo...|...oooo...|....oo....
+Eine Schildkröte
+..........|...nnnn...|..nngnnn..|.nngggnnn.|.nnngnnnn.|gnnnnnnnn.|gggggggggg|.gggggggg.|.gg....gg.|..........
+Ein Fernseher
+..k....k..|...k..k...|....kk....|nnnnnnnnnn|nhhhhhhnnn|nhhhhhhnrn|nhhhhhhnnn|nhhhhhhnnn|nnnnnnnnnn|.nn....nn.
+Ein Hammer
+.sssssss..|sssssssss.|sssssssss.|.sssssss..|...nn.....|...nn.....|...nn.....|...nn.....|...rr.....|...rr.....
+Eine Kirsche
+......ggg.|.....ggg..|....n.n...|...n...n..|..n....n..|.rrr..rrr.|rprrrrprrr|rrrrrrrrrr|rrrrr.rrrr|.rrr...rr.
+Ein Flugzeug
+....ss....|....hh....|....ss....|...ssss...|.rrrssrrr.|rrrrssrrrr|....ss....|....ss....|...rrrr...|..rrrrrr..
+Eine Eule
+.n......n.|.nnnnnnnn.|.nyynnyyn.|.nyynnyyn.|.nnnoonnn.|.nnnnnnnn.|.nnnnnnnn.|.nnnnnnnn.|..nnnnnn..|..oo..oo..
+Ein Schloss
+...ssss...|..ss..ss..|..s....s..|..s....s..|yyyyyyyyyy|yyyyyyyyyy|yyyykkyyyy|yyyykkyyyy|yyyyyyyyyy|oooooooooo
