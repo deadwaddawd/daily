@@ -39,7 +39,16 @@ export const ARTIKEL = [
   ['winter', 'Ein Papst zum Jahresende', 'Silvester ist nach Papst Silvester I. benannt. Er starb am 31. Dezember 335.'],
   ['winter', 'Geweih für alle', 'Bei Rentieren tragen auch die Weibchen ein Geweih. Das gibt es bei keiner anderen Hirschart.'],
   ['winter', 'Lied aus Oberndorf', '„Stille Nacht“ erklang zum ersten Mal an Heiligabend 1818 in Oberndorf bei Salzburg, begleitet von einer Gitarre.'],
-  ['winter', 'Same procedure', '„Dinner for One“ wurde 1963 in Hamburg vom NDR aufgezeichnet. Seit 1972 läuft der Sketch fest an Silvester.']
+  ['winter', 'Same procedure', '„Dinner for One“ wurde 1963 in Hamburg vom NDR aufgezeichnet. Seit 1972 läuft der Sketch fest an Silvester.'],
+  ['natur', 'Älter als die Pyramiden', 'In den White Mountains in Kalifornien stehen Kiefern, die mehr als 4.800 Jahre alt sind. Den genauen Standort der ältesten hält die Forstbehörde geheim.'],
+  ['natur', 'Heißer als die Sonne', 'Ein Blitz erhitzt die Luft in seinem Kanal auf bis zu 30.000 Grad. Das ist rund fünfmal so heiß wie die Oberfläche der Sonne.'],
+  ['natur', 'Riese im Waldboden', 'Eines der größten Lebewesen der Erde ist ein Pilz. Ein Hallimasch in Oregon durchzieht dort rund neun Quadratkilometer Boden.'],
+  ['natur', 'Der ganze Bogen', 'Ein Regenbogen ist eigentlich ein Kreis. Vom Boden aus verdeckt der Horizont die untere Hälfte, aus dem Flugzeug sieht man ihn manchmal ganz.'],
+  ['natur', 'Nur die Jungen drehen sich', 'Junge Sonnenblumen folgen tagsüber der Sonne. Ausgewachsene bleiben stehen und blicken meist nach Osten.'],
+  ['natur', 'Beim Wachsen zusehen', 'Manche Bambusarten wachsen an einem einzigen Tag bis zu 90 Zentimeter.'],
+  ['raetsel', 'Sudoku hieß anders', 'Das moderne Sudoku erschien 1979 in einem amerikanischen Rätselheft und hieß dort „Number Place“. Den Namen Sudoku bekam es erst in Japan.'],
+  ['raetsel', 'Der Turm von Hanoi', 'Der Franzose Édouard Lucas brachte 1883 das Spiel mit den Scheiben heraus. Mit 64 Scheiben und einem Zug pro Sekunde wäre man rund 585 Milliarden Jahre beschäftigt.'],
+  ['raetsel', 'Eulers Quadrate', 'Der Mathematiker Leonhard Euler untersuchte im 18. Jahrhundert Quadrate, in denen jedes Zeichen je Zeile und Spalte einmal steht. Jedes gelöste Sudoku ist so ein Quadrat.']
 ]
 // Kleinanzeigen: so stehen die Raetsel im freien Spiel
 export const ANZEIGEN = {

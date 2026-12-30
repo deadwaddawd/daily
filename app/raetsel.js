@@ -1,5 +1,5 @@
 // Welches Raetsel an welchem Tag, und was man zum Zeichnen und Pruefen braucht
-import { rng, sudoku, tectonic, nono, hinweise } from './gen.js'; import { BILDER, lies, palette } from './bilder.js'; import { KREISE } from './kreise.js'; import * as N from './neue.js'; import { frage, WORTE } from './worte.js'; import { HEFTE, seiteVon } from './hefte.js'
+import { rng, sudoku, tectonic, nono, hinweise } from './gen.js'; import { BILDER, lies, palette } from './bilder.js'; import { KREISE } from './kreise.js'; import * as N from './neue.js'; import { frage, KNIFF } from './worte.js'; import { heftVon, seiteVon } from './hefte.js'
 export const TYPEN = { sudoku: 'Sudoku', tectonic: 'Tectonic', nono: 'Nonogramm', kreise: 'Schaltkreise', kreuz: 'Kreuzwort', suche: 'Wortsuche', wort: 'Wortraten', kronen: 'Kronen', mond: 'Halbmond' }, ARTEN = { leicht: 'Leicht', mittel: 'Mittel', schwer: 'Schwer' }, A3 = Object.keys(ARTEN)
 const tagNr = d => Math.round((Date.parse(d + 'T00:00:00Z') - Date.UTC(2026, 11, 29)) / 864e5), mod = (a, n) => (a % n + n) % n
 export const folge = (s, n) => { const r = rng(s), a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = r() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a }
@@ -16,12 +16,18 @@ const ohne = (n, letzt) => { let i; do i = Math.random() * n | 0; while (n > 1 &
 // Kleinste Beschreibung eines Raetsels, so wird es gespeichert. seed: Datum, oder null fuers freie Spiel
 // Im Magazin kommt kein Wort zweimal vor
 function heftWorte(typ, seed, art, m) {
-  const t = m.th, id = k => `m${t}.${k}`, S = m.h.s, a = S.findIndex(x => x[0] === 'kreuz'); if (m.i === a) return N.kreuz(seed, art, t); const o = N.kreuz(id(a), S[a][1], t).W.map(x => x[2])
+  const t = m.h.w, id = k => `m${m.th}.${k}`, S = m.h.s; if (!t) return ohneThema(typ, seed, art, m); const a = S.findIndex(x => x[0] === 'kreuz'); if (m.i === a) return N.kreuz(seed, art, t); const o = N.kreuz(id(a), S[a][1], t).W.map(x => x[2])
   const b = S.findIndex(x => x[0] === 'suche'); if (m.i === b) return N.suche(seed, art, t, o); o.push(...N.suche(id(b), S[b][1], t, o).W.map(x => x[0]))
-  const c = S.findIndex(x => x[0] === 'wort'); if (m.i === c) return N.wort(seed, art, t, undefined, o); o.push(N.wort(id(c), S[c][1], t, undefined, o).s); return N.kreuz(seed, art, t, undefined, o)
+  const c = S.findIndex(x => x[0] === 'wort'); if (m.i === c) return N.wort(seed, art, t, undefined, o); o.push(N.wort(id(c), S[c][1], t, undefined, o).s); if (m.i < 10) return N.kreuz(seed, art, t, undefined, o)
+  for (let i = c + 1; ; i++) { const [x, y] = S[i]; if (!WT.includes(x)) continue; const p = x === 'suche' ? N.suche(id(i), y, t, o) : N[x](id(i), y, t, undefined, o); if (i === m.i) return p; o.push(...(x === 'wort' ? [p.s] : p.W.map(z => x === 'kreuz' ? z[2] : z[0]))) }
+}
+// Gemischte schwere Raetsel: jedes Kreuzwort bekommt seinen eigenen Teil der kniffligen Fragen
+const WT = ['kreuz', 'suche', 'wort']
+function ohneThema(typ, seed, art, m) {
+  if (typ !== 'kreuz') return N[typ](seed, art); const n = m.h.s.filter(x => x[0] === 'kreuz').length, j = m.h.s.slice(0, m.i).filter(x => x[0] === 'kreuz').length, K = [...KNIFF.keys()], o = folge('knifflig', K.length).filter((_, i) => i % n !== j).map(i => K[i]); return N.kreuz(seed, art, undefined, undefined, o)
 }
 export function neu(typ, art, seed, gross, letzt) {
-  const m = seed && seiteVon(seed); if (m) { const p = typ === 'nono' ? { i: m.s[2], m: 0, f: 1 } : typ === 'kreise' ? { a: art, i: 20 + m.i, m: 0 } : ['kreuz', 'suche', 'wort'].includes(typ) ? heftWorte(typ, seed, art, m) : N[typ] ? N[typ](seed, art, m.th) : neu(typ, art, 'heft' + seed); return { ...p, th: m.th } }
+  const m = seed && seiteVon(seed); if (m) { const p = typ === 'nono' ? { i: m.s[2], m: 0, f: 1 } : typ === 'kreise' ? { a: art, i: m.i < 10 && !m.h.k ? 20 + m.i : (m.h.k || m.h.k2) + m.i, m: m.h.jahr ? 5 : m.h.k ? 3 : 0 } : ['kreuz', 'suche', 'wort'].includes(typ) ? heftWorte(typ, seed, art, m) : N[typ] ? N[typ](seed, art, m.h.w) : neu(typ, art, 'heft' + seed); return m.h.w || m.h.sym ? { ...p, th: m.h.w } : p }
   if (N[typ]) return N[typ](seed ?? 'f' + Math.random(), art, undefined, seed && /^\d{4}-/.test(seed) ? tagNr(seed) : undefined)
   if (typ === 'sudoku') { const s = sudoku(seed ?? 'f' + Math.random(), art); return { v: s.v.join(''), l: s.l.join('') } }
   if (typ === 'tectonic') { const g = gross || GROSS[art], t = tectonic(seed ?? 'f' + Math.random(), g, g, art); return { w: g, v: t.v.join(''), l: t.l.join(''), g: t.g.map(x => x.toString(36)).join('') } }
@@ -42,7 +48,7 @@ export function bau(typ, p) {
   else if (typ === 'kronen') { const w = p.w; if (![6, 7, 8].includes(w)) throw Error('Raetsel'); const g = Z(p.g, w * w, w - 1), c = Z(p.l, w, w - 1); q = { w, h: w, g, v: g.map(() => 0), l: g.map((_, i) => c[i / w | 0] === i % w ? 2 : 0) } }
   else if (typ === 'mond') { const w = p.w; if (![6, 8].includes(w)) throw Error('Raetsel'); q = { w, h: w, v: Z(p.v, w * w, 2), l: Z(p.l, w * w, 2) } }
   else { const [w, x, t] = KREISE[p.a][p.i].split('|'), W = +w, R = { R: 1, L: -1, D: W, U: -W }, um = i => dreh(i, W, p.m & 7), wege = t.split(' ').map(s => { let i = parseInt(s.slice(0, 2), 36); return [um(i), ...[...s.slice(2)].map(c => um(i += R[c]))] }); q = { w: W, h: W, wege, X: (x.match(/../g) || []).map(s => um(parseInt(s, 36))) }; q.ende = Array(W * W).fill(-1); wege.forEach((m, i) => { q.ende[m[0]] = q.ende[m.at(-1)] = i }) }
-  if (p.th && Object.hasOwn(HEFTE, p.th)) q.sym = HEFTE[p.th].sym; if (memo.size > 60) memo.clear(); memo.set(key, q); return q
+  if (p.th) q.sym = heftVon(p.th)?.sym; if (memo.size > 60) memo.clear(); memo.set(key, q); return q
 }
 export const anderesWort = p => ({ ...N.wort('n' + Math.random(), p.a, p.th, undefined, [p.s]), ...(p.th ? { th: p.th } : {}) })
 export const leer = (typ, q) => typ === 'suche' ? q.worte.map(() => 0) : typ === 'wort' ? [...Array(5 * q.h).fill(0), ...q.l.map((x, i) => q.a === 'leicht' && !i ? x : 0)] : typ === 'kreise' ? q.wege.map(() => []) : typ === 'kreuz' && q.vor ? q.l.map((x, i) => q.worte.some(w => w.F[0] === i) ? x : 0) : Array(q.w * q.h).fill(typ === 'nono' ? null : 0)
